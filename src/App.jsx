@@ -8,6 +8,7 @@ import AboutUs from "./components/AboutUs"
 import Events from "./components/Events"
 import JoinUs from "./components/JoinUs"
 import ContactUs from "./components/ContactUs"
+import HomeNewSection from "./components/HomeNewSection"
 import AdminPortalModal from "./components/admin/AdminPortalModal"
 import AdminPage from "./components/admin/AdminPage"
 // import { useAuth } from "./context/AuthContext"
@@ -104,6 +105,7 @@ const App = () => {
 
               <WelcomeSection />
               <GlimpsesSection />
+              <HomeNewSection />
             </div>
           </div>
         )
