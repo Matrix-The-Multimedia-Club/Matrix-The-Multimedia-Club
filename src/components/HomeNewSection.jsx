@@ -93,13 +93,13 @@ const FEATURED_HIGHLIGHTS = [
       "The second edition of the AIRM Series brought together industry expertise and emerging technologies through insightful sessions led by Amita Kapoor, Founder of NePeur and AI Expert, and Rishu Gupta, Executive Engineer at Robotics Era. The event explored real-world applications and innovations in Artificial Intelligence, Robotics, and Multimedia through expert-led discussions, live Q&A sessions, and interactive quizzes. Participants also had the opportunity to win exciting rewards, including free ADVITYA'26 passes, along with certificates from NePeur and Robotics Era. 🎯🏆",
   },
   {
-    title: "Matrix Gamecraft – Game Development & Innovation Challenge🎮🎯",
+    title: "Matrix Gamecraft – Game Development & Innovation Challenge 🎮🎯",
     description:
       "Matrix Gamecraft is a game development challenge where participants bring their creative ideas to life by building games from scratch within a limited time. Combining coding, innovation, teamwork, and AI tools, the event challenges participants to showcase their creativity, problem-solving skills, and game development abilities before a panel of judges.",
     credit: "Credit: [CREATOR NAME]",
   },
   {
-    title: "Matrix CodeCraft🎮🧩",
+    title: "Matrix CodeCraft 🎮🧩",
     description:
       "Matrix CodeCraft 26 is a 3-day online competitive coding challenge, running from 15 to 17 September 2026, designed to bring together talented students to solve real-world problems through innovation and technology. Each round focuses on effective solutions, new approaches to problem-solving, and working within a limited time frame.",
     credit: "Credit: [CREATOR NAME]",
@@ -112,28 +112,24 @@ const FEATURED_HIGHLIGHTS = [
 
 const WHY_MATRIX = [
   {
-    number: "01",
     title: "Learn by Creating",
     description:
       "Develop practical skills through projects, workshops and experiences that extend beyond the classroom.",
     icon: Sparkles,
   },
   {
-    number: "02",
     title: "Explore Different Disciplines",
     description:
       "Work across technology, filmmaking, design, animation and event production. Discover new interests and build on existing ones.",
     icon: Compass,
   },
   {
-    number: "03",
     title: "Collaborate and Grow",
     description:
       "Work with people who bring different ideas, perspectives and skills to the table. Learn from one another and grow as a team.",
     icon: Users,
   },
   {
-    number: "04",
     title: "Turn Ideas into Reality",
     description:
       "Take your ideas beyond concepts and contribute to projects, productions and events that reach the wider campus community.",
@@ -142,9 +138,9 @@ const WHY_MATRIX = [
 ];
 
 const SOCIAL_LINKS = [
-  { label: "Instagram", href: "#contact" },
-  { label: "LinkedIn", href: "#contact" },
-  { label: "Email", href: "#contact" },
+  { label: "[Instagram]", href: "#contact" },
+  { label: "[LinkedIn]", href: "#contact" },
+  { label: "[Email]", href: "#contact" },
 ];
 
 const HomeNewSection = () => {
@@ -203,9 +199,6 @@ const HomeNewSection = () => {
           className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start border-t border-white/5 pt-16"
         >
           <div className="flex flex-col gap-2">
-            <span className="text-xs font-bold text-purple-500 uppercase tracking-widest">
-              01 / OVERVIEW
-            </span>
             <h3 className="text-2xl md:text-3xl font-black tracking-tight text-white">
               ABOUT THE MATRIX CLUB
             </h3>
@@ -225,9 +218,6 @@ const HomeNewSection = () => {
         {/* WHAT WE DO */}
         <div className="flex flex-col gap-8 border-t border-white/5 pt-16">
           <div className="flex flex-col gap-2">
-            <span className="text-xs font-bold text-purple-500 uppercase tracking-widest">
-              02 / DISCIPLINES
-            </span>
             <h3 className="text-3xl md:text-4xl font-black tracking-tight text-white">
               WHAT WE DO
             </h3>
@@ -256,11 +246,11 @@ const HomeNewSection = () => {
           </div>
         </div>
 
-        {/* 3. MATRIX IN NUMBERS */}
+        {/* MATRIX IN NUMBERS */}
         <div className="flex flex-col gap-8 border-t border-white/5 pt-16">
           <div className="flex flex-col gap-2">
             <span className="text-xs font-bold text-purple-500 uppercase tracking-widest">
-              3. MATRIX IN NUMBERS
+              MATRIX IN NUMBERS
             </span>
             <h3 className="text-3xl md:text-4xl font-black tracking-tight text-white">
               A look at the community and work behind the club.
@@ -286,11 +276,11 @@ const HomeNewSection = () => {
           </div>
         </div>
 
-        {/* 4. FEATURED WORK & EVENTS */}
+        {/* FEATURED WORK & EVENTS */}
         <div className="flex flex-col gap-8 border-t border-white/5 pt-16">
           <div className="flex flex-col gap-4 max-w-3xl">
             <span className="text-xs font-bold text-purple-500 uppercase tracking-widest">
-              4. FEATURED WORK &amp; EVENTS
+              FEATURED WORK &amp; EVENTS
             </span>
             <h3 className="text-3xl md:text-4xl font-black tracking-tight text-white">
               Inside Matrix
@@ -301,12 +291,6 @@ const HomeNewSection = () => {
               productions to technical challenges and interactive events,
               here&apos;s a look at what we&apos;ve been working on.
             </p>
-          </div>
-
-          <div className="flex items-center justify-between border-b border-white/5 pb-3">
-            <span className="text-xs font-bold text-[#00F0FF] uppercase tracking-widest">
-              Featured Highlights:
-            </span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -365,11 +349,11 @@ const HomeNewSection = () => {
           </div>
         </div>
 
-        {/* 6. WHY MATRIX? */}
+        {/* WHY MATRIX? */}
         <div className="flex flex-col gap-8 border-t border-white/5 pt-16">
           <div className="flex flex-col gap-2">
             <span className="text-xs font-bold text-purple-500 uppercase tracking-widest">
-              6. WHY MATRIX?
+              WHY MATRIX?
             </span>
           </div>
 
@@ -381,10 +365,7 @@ const HomeNewSection = () => {
                   key={reason.title}
                   className="p-7 sm:p-8 rounded-3xl bg-[#151D25] border border-[#232F3C] text-white flex flex-col justify-between gap-4 transition-all duration-300 hover:border-white/20"
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-cyan-400 uppercase tracking-widest">
-                      {reason.number} / WHY MATRIX
-                    </span>
+                  <div className="flex items-center justify-end">
                     <Icon className="w-4 h-4 text-[#D2F44E]" />
                   </div>
                   <div className="flex flex-col gap-2">
@@ -401,11 +382,11 @@ const HomeNewSection = () => {
           </div>
         </div>
 
-        {/* 7. JOIN THE MATRIX */}
+        {/* JOIN THE MATRIX */}
         <div className="p-8 sm:p-10 md:p-14 rounded-3xl bg-[#12131a] border border-white/5 text-center flex flex-col items-center gap-6 relative overflow-hidden">
           <div className="absolute top-0 left-0 w-32 h-32 bg-[#00F0FF]/5 rounded-full blur-3xl pointer-events-none" />
           <span className="text-xs font-bold text-cyan-400 uppercase tracking-widest">
-            7. JOIN THE MATRIX
+            JOIN THE MATRIX
           </span>
           <h3 className="text-3xl md:text-5xl font-black tracking-tight text-white leading-none">
             Have an idea? Let&apos;s bring it to life.
