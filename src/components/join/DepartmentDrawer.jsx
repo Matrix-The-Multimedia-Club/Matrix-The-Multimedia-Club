@@ -73,6 +73,8 @@ export const DepartmentDrawer = ({
         );
 
       case "content":
+      case "photography":
+      case "editing":
         return (
           <ContentBadgeSvg
             interactive={false}
@@ -142,10 +144,6 @@ export const DepartmentDrawer = ({
 
               <p className="text-amber-300/90 text-sm font-medium">
                 {department.tagline}
-              </p>
-
-              <p className="text-neutral-300 text-sm leading-relaxed">
-                {department.description}
               </p>
 
               {applicationsEnabled && (

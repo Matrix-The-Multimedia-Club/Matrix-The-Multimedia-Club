@@ -1,7 +1,7 @@
 export const DEPARTMENTS = [
   {
     id: 'technical',
-    name: 'Technical',
+    name: 'Technical team',
     badgeLabel: 'TECHNICAL',
     trackId: 'core_builder',
     trackName: 'CORE BUILDER',
@@ -9,9 +9,7 @@ export const DEPARTMENTS = [
     badgeBgColor: '#cbe7e7',
     badgeAccentColor: '#0d9488',
     tagline:
-      'Architecting the digital foundation and intelligent software systems of The Matrix.',
-    description:
-      'The Technical division is the engine behind all Matrix products, algorithms, and infrastructure. From high-performance web systems and AI microservices to real-time pipelines and hardware integrations, we turn ambitious ideas into robust reality.',
+      'building websites, apps and tools for the club and the college.',
     tools: [
       'React / Next.js',
       'TypeScript',
@@ -93,7 +91,7 @@ export const DEPARTMENTS = [
 
   {
     id: 'design',
-    name: 'Design',
+    name: 'Design team',
     badgeLabel: 'DESIGN',
     trackId: 'core_builder',
     trackName: 'CORE BUILDER',
@@ -101,9 +99,7 @@ export const DEPARTMENTS = [
     badgeBgColor: '#f9cea6',
     badgeAccentColor: '#ea580c',
     tagline:
-      'Crafting mesmerizing visual identities, intuitive interfaces, and tactile motion.',
-    description:
-      'The Design team shapes the sensory aesthetic of The Matrix. We turn complex flows into seamless, frictionless user experiences while developing a signature visual language that stands out across digital surfaces, brand assets, and physical merchandise.',
+      "posters, banners and visuals for college events and the club's pages.",
     tools: [
       'Figma',
       'Adobe Creative Suite',
@@ -164,7 +160,7 @@ export const DEPARTMENTS = [
 
   {
     id: 'pr_outreach',
-    name: 'PR & Outreach',
+    name: 'PR and outreach team',
     badgeLabel: 'PR & OUTREACH',
     trackId: 'voice_of_the_matrix',
     trackName: 'VOICE OF THE MATRIX',
@@ -172,9 +168,7 @@ export const DEPARTMENTS = [
     badgeBgColor: '#fbe9c4',
     badgeAccentColor: '#ca8a04',
     tagline:
-      'Bridging the Matrix with external communities, institutional partners, and talent.',
-    description:
-      'The PR & Outreach division amplifies our message across the globe. We build strategic alliances with technology ecosystems, manage press releases, orchestrate flagship meetups and hackathons, and recruit passionate builders into our collaborative circle.',
+      'spreading the word, building partnerships and connecting the club with students and the wider college.',
     tools: [
       'Notion',
       'HubSpot / CRM',
@@ -235,7 +229,7 @@ export const DEPARTMENTS = [
 
   {
     id: 'social_media',
-    name: 'Social Media',
+    name: 'Social media team',
     badgeLabel: 'SOCIAL MEDIA',
     trackId: 'voice_of_the_matrix',
     trackName: 'VOICE OF THE MATRIX',
@@ -243,9 +237,7 @@ export const DEPARTMENTS = [
     badgeBgColor: '#d4dcf7',
     badgeAccentColor: '#4f46e5',
     tagline:
-      'Commanding feeds with viral tech content, clever memes, and insightful storytelling.',
-    description:
-      'The Social Media crew governs our digital voice across X (Twitter), LinkedIn, Instagram, TikTok, and YouTube. We translate complex engineering milestones and design breakthroughs into captivating, snackable stories that educate, entertain, and inspire thousands of followers.',
+      "running the club's pages, planning posts and growing our online community.",
     tools: [
       'X / Twitter',
       'LinkedIn Creator',
@@ -306,16 +298,14 @@ export const DEPARTMENTS = [
 
   {
     id: 'event',
-    name: 'Event',
+    name: 'Event team',
     badgeLabel: 'EVENT',
     trackId: 'experience_creators',
     trackName: 'EXPERIENCE CREATORS',
     badgeBgColor: '#fde047',
     badgeAccentColor: '#ca8a04',
     tagline:
-      'Orchestrating unforgettable tech meetups, hackathons, and immersive flagship experiences.',
-    description:
-      'The Event division designs and executes high-energy hackathons, technical workshops, live demo days, and annual Matrix summits that connect hundreds of developers and creators.',
+      'planning, coordinating and running the events we host.',
     tools: [
       'Luma & Eventbrite',
       'Notion Logistics',
@@ -332,17 +322,40 @@ export const DEPARTMENTS = [
   },
 
   {
-    id: 'content',
-    name: 'Content',
-    badgeLabel: 'CONTENT',
+    id: 'photography',
+    name: 'Photography team',
+    badgeLabel: 'PHOTOGRAPHY',
     trackId: 'experience_creators',
     trackName: 'EXPERIENCE CREATORS',
     badgeBgColor: '#fbcfe8',
     badgeAccentColor: '#db2777',
     tagline:
-      'Scripting narratives, publishing editorial pieces, and filming cinematic stories.',
-    description:
-      'The Content division crafts compelling written articles, podcasts, video scripts, and newsletter releases that document the evolution of Matrix and educate our community.',
+      "capturing events and moments, and building the club's visual memory.",
+    tools: [
+      'Notion Editorial',
+      'Grammarly Pro',
+      'DaVinci / Premiere',
+      'Podcast Recording Setup',
+      'Substack & Medium'
+    ],
+    perks: [
+      'Creative editorial freedom on topics you are passionate about',
+      'Production gear and software subscriptions',
+      'Byline exposure to thousands of readers worldwide'
+    ],
+    roles: []
+  },
+
+  {
+    id: 'editing',
+    name: 'Editing team',
+    badgeLabel: 'EDITING',
+    trackId: 'experience_creators',
+    trackName: 'EXPERIENCE CREATORS',
+    badgeBgColor: '#fbcfe8',
+    badgeAccentColor: '#db2777',
+    tagline:
+      'event highlights, reels and promo videos that tell our story.',
     tools: [
       'Notion Editorial',
       'Grammarly Pro',
@@ -360,16 +373,14 @@ export const DEPARTMENTS = [
 
   {
     id: 'finance',
-    name: 'Finance',
+    name: 'Finance team',
     badgeLabel: 'FINANCE',
     trackId: 'the_backbone',
     trackName: 'THE BACKBONE',
     badgeBgColor: '#bbf7d0',
     badgeAccentColor: '#16a34a',
     tagline:
-      'Managing fiscal allocation, sponsorship budgets, and financial infrastructure.',
-    description:
-      'The Finance team stewards Matrix funds, oversees event stipends, handles sponsorship invoices, and plans long-term fiscal strategy to ensure club sustainability.',
+      'managing budgets, sponsorships and expenses so every event runs smoothly.',
     tools: [
       'QuickBooks',
       'Excel / Sheets',
@@ -396,23 +407,28 @@ export const MATRIX_STATS = [
 
 export const MATRIX_PERKS_GENERAL = [
   {
-    title: 'Work With High-Caliber Builders',
+    title: 'Learn it. Then build it.',
     desc:
-      'Surround yourself with passionate engineers, designers, and operators who push boundaries every day.'
+      'Skip the theory-only route and turn ideas into real projects.'
   },
   {
-    title: 'Real World Impact',
+    title: 'Your work, your proof.',
     desc:
-      'Your code, designs, and content are shipped directly to tens of thousands of active users worldwide.'
+      'Every design, video and project you make here becomes a portfolio piece.'
   },
   {
-    title: 'Flexible Remote Culture',
+    title: 'Level up with legends.',
     desc:
-      'Work asynchronously from anywhere in the world on a schedule built for deep focus and autonomy.'
+      'Learn from seniors, trade ideas with peers, and hear from industry experts.'
   },
   {
-    title: 'Career Acceleration',
+    title: 'Be part of the buzz.',
     desc:
-      'Matrix alumni frequently land senior positions at top tech firms, unicorn startups, and research labs.'
+      'Help plan and run events people actually talk about.'
+  },
+  {
+    title: 'Come curious, leave confident.',
+    desc:
+      'No experience needed, just the spark to try.'
   }
 ];

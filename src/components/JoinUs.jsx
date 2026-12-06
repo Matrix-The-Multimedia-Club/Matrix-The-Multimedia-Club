@@ -38,7 +38,7 @@ const SECTIONS = [
     title: "EXPERIENCE CREATORS",
     subtitle:
       "Orchestrating flagship events, technical hackathons, and cinematic stories",
-    deptIds: ["event", "content"],
+    deptIds: ["event", "photography", "editing"],
   },
   {
     id: "the_backbone",
@@ -46,6 +46,29 @@ const SECTIONS = [
     subtitle:
       "Managing fiscal allocation, sponsorship budgets, and financial infrastructure",
     deptIds: ["finance"],
+  },
+];
+
+const HOW_TO_JOIN_STEPS = [
+  {
+    step: "1",
+    title: "Fill out the application form.",
+    desc: "Tell us who you are and why you want to join.",
+  },
+  {
+    step: "2",
+    title: "Interview round.",
+    desc: "A quick chat with the team to get to know you.",
+  },
+  {
+    step: "3",
+    title: "Get selected.",
+    desc: "We pick the people who bring curiosity and effort.",
+  },
+  {
+    step: "4",
+    title: "Check your inbox.",
+    desc: "Selected members receive a confirmation mail.",
   },
 ];
 
@@ -92,6 +115,8 @@ export default function JoinUs() {
       case "event":
         return <EventBadgeSvg {...badgeProps} />;
       case "content":
+      case "photography":
+      case "editing":
         return <ContentBadgeSvg {...badgeProps} />;
       case "finance":
         return <FinanceBadgeSvg {...badgeProps} />;
@@ -125,6 +150,21 @@ export default function JoinUs() {
 
         {/* VERTICAL SCROLLABLE SECTIONS */}
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 py-12">
+          {/* HERO TITLE & ABOUT THE CLUB */}
+          <section className="bg-[#121215]/90 backdrop-blur-md border border-neutral-800/90 rounded-3xl p-6 sm:p-10 md:p-14 shadow-2xl space-y-6 text-center">
+            <div className="space-y-2">
+              <h1 className="text-3xl sm:text-5xl font-extrabold uppercase tracking-wide text-white font-sans">
+                Join Matrix Multimedia Club
+              </h1>
+              <p className="text-amber-400 text-base sm:text-xl font-bold tracking-wide">
+                Create. Code. Collaborate.
+              </p>
+            </div>
+            <p className="text-neutral-300 text-sm sm:text-base leading-relaxed max-w-3xl mx-auto">
+              Matrix Multimedia Club is our college&apos;s student-run tech club, a space where creativity meets technology. We design, edit, code and organize, and we do it together. Whether you&apos;re a beginner or already skilled, there&apos;s a place for you here. We believe the best way to learn is to build, so every member works on real projects that matter to the college and to their own growth.
+            </p>
+          </section>
+
           {SECTIONS.map((section) => (
             <section
               key={section.id}
@@ -163,13 +203,17 @@ export default function JoinUs() {
                         {renderBadgeComponent(dept.id)}
                       </div>
 
+                      <p className="mt-4 text-neutral-400 text-xs sm:text-sm max-w-xs mx-auto leading-relaxed">
+                        {dept.tagline}
+                      </p>
+
                       {/* Explore Link Underneath Badge Card */}
                       <button
                         onClick={(e) => {
                           e.stopPropagation();
                           handleOpenDepartment(dept.id);
                         }}
-                        className="mt-6 inline-flex items-center justify-center space-x-1.5 text-neutral-300 group-hover:text-amber-400 font-medium text-sm sm:text-base transition-colors"
+                        className="mt-4 inline-flex items-center justify-center space-x-1.5 text-neutral-300 group-hover:text-amber-400 font-medium text-sm sm:text-base transition-colors"
                       >
                         <span>Explore {dept.name} roles</span>
                         <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -187,12 +231,8 @@ export default function JoinUs() {
           <div className="p-8 sm:p-12 rounded-3xl bg-[#121215]/90 backdrop-blur-md border border-neutral-800/90 shadow-2xl space-y-8">
             <div className="text-center space-y-2 max-w-2xl mx-auto">
               <h2 className="text-2xl sm:text-3xl font-black text-white uppercase">
-                Why Join The Matrix?
+                Why Join
               </h2>
-              <p className="text-neutral-400 text-sm">
-                We provide an unparalleled environment for ambitious talent to grow,
-                ship real projects, and lead the multimedia movement.
-              </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -218,29 +258,92 @@ export default function JoinUs() {
           </div>
         </section>
 
-        {/* DIRECT GOOGLE FORM CTA BANNER */}
-        {registrationOpen && (
-        <section className="max-w-4xl mx-auto text-center my-16 px-4 sm:px-6 lg:px-8 pb-16">
-          <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-amber-500/20 via-neutral-900/90 to-neutral-900/90 border border-amber-500/30 shadow-2xl space-y-6 backdrop-blur-md">
-            <h2 className="text-3xl sm:text-4xl font-black text-white uppercase">
-              Ready To Join The Club?
+        {/* WHO CAN JOIN SECTION */}
+        <section className="max-w-5xl mx-auto my-12 px-4 sm:px-6 lg:px-8">
+          <div className="p-8 sm:p-12 rounded-3xl bg-[#121215]/90 backdrop-blur-md border border-neutral-800/90 shadow-2xl space-y-4 text-center">
+            <h2 className="text-2xl sm:text-3xl font-black text-white uppercase">
+              Who Can Join
             </h2>
-            <p className="text-neutral-300 text-sm sm:text-base max-w-xl mx-auto">
-              Click below to fill out our official recruitment form on Google Forms.
+            <p className="text-neutral-300 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
+              Matrix is open for all, students from every branch and every year. Whether you&apos;re just starting out or already skilled, there&apos;s a seat for you. No experience needed, just the willingness to learn.
             </p>
-            <div className="flex justify-center pt-2">
-              <button
-                onClick={handleApplyRedirect}
-                className="px-8 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-extrabold text-sm sm:text-base shadow-lg transition-transform active:scale-95 flex items-center space-x-2"
-              >
-                <Sparkles className="w-5 h-5" />
-                <span>Fill Google Application Form</span>
-                <ExternalLink className="w-4 h-4 ml-1" />
-              </button>
+          </div>
+        </section>
+
+        {/* HOW TO JOIN SECTION */}
+        <section className="max-w-5xl mx-auto my-12 px-4 sm:px-6 lg:px-8">
+          <div className="p-8 sm:p-12 rounded-3xl bg-[#121215]/90 backdrop-blur-md border border-neutral-800/90 shadow-2xl space-y-8">
+            <div className="text-center space-y-2 max-w-2xl mx-auto">
+              <h2 className="text-2xl sm:text-3xl font-black text-white uppercase">
+                How To Join
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {HOW_TO_JOIN_STEPS.map((item) => (
+                <div
+                  key={item.step}
+                  className="p-6 rounded-2xl bg-neutral-900/80 border border-neutral-800 flex items-start space-x-4"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 shrink-0 flex items-center justify-center font-black text-base">
+                    {item.step}
+                  </div>
+                  <div className="space-y-1">
+                    <h3 className="text-base font-bold text-white">
+                      {item.title}
+                    </h3>
+                    <p className="text-neutral-400 text-xs sm:text-sm leading-relaxed">
+                      {item.desc}
+                    </p>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </section>
-        )}
+
+        {/* DIRECT GOOGLE FORM CTA BANNER */}
+        <section className="max-w-4xl mx-auto text-center my-16 px-4 sm:px-6 lg:px-8 pb-16">
+          <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-amber-500/20 via-neutral-900/90 to-neutral-900/90 border border-amber-500/30 shadow-2xl space-y-6 backdrop-blur-md">
+            <div className="space-y-2">
+              <h2 className="text-3xl sm:text-4xl font-black text-white uppercase">
+                Your Matrix story starts here
+              </h2>
+              <p className="text-amber-400 text-sm sm:text-base font-bold">
+                One form. One interview. One big step.
+              </p>
+            </div>
+            <p className="text-neutral-300 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+              Bring your ideas, your effort and your curiosity, and we&apos;ll bring the team, the projects and the stage. Whatever you want to create next, create it with Matrix.
+            </p>
+            <div className="space-y-2 text-xs sm:text-sm text-neutral-300 max-w-xl mx-auto">
+              <p className="font-semibold text-amber-300">
+                Last date to apply: [date]
+              </p>
+              <p>
+                The form asks for your name, college email, branch and year, area of interest, and why you want to join Matrix.
+              </p>
+              <p>
+                Questions? Reach us at [email] or [Instagram handle].
+              </p>
+            </div>
+            <p className="text-white text-sm sm:text-base font-bold max-w-xl mx-auto">
+              Apply now, and let&apos;s create something worth talking about. Welcome to Matrix.
+            </p>
+            {registrationOpen && (
+              <div className="flex justify-center pt-2">
+                <button
+                  onClick={handleApplyRedirect}
+                  className="px-8 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-extrabold text-sm sm:text-base shadow-lg transition-transform active:scale-95 flex items-center space-x-2"
+                >
+                  <Sparkles className="w-5 h-5" />
+                  <span>Fill Google Application Form</span>
+                  <ExternalLink className="w-4 h-4 ml-1" />
+                </button>
+              </div>
+            )}
+          </div>
+        </section>
       </div>
 
       {/* DEPARTMENT DRAWER MODAL */}
