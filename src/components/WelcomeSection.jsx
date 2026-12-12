@@ -1,6 +1,7 @@
+/* eslint-disable no-unused-vars */
 import { useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
-import { X, Globe, Shield } from "lucide-react";
+import { motion } from "motion/react";
+
 
 const WelcomeSection = () => {
   const [selectedCard, setSelectedCard] = useState(null);
@@ -8,10 +9,10 @@ const WelcomeSection = () => {
   const cardsData = {
     workshops: {
       id: 1,
-      title: "EXPLORE & LEARN: DEDICATED WORKSHOPS",
-      subtitle: "Hands-on learning in data analytics, coding, and design.",
+      title: "",
+      subtitle: "",
       badge: "STEP 1",
-      image: "/figma/generated/workshops.png",
+      image: "/figma/generated/1.avif",
       details: [
         "Interactive workshops covering Python, Data Analytics, & UI/UX.",
         "Peer-to-peer coding sessions and real-time debugging labs.",
@@ -20,10 +21,10 @@ const WelcomeSection = () => {
     },
     labs: {
       id: 2,
-      title: "INNOVATE & CREATE: CREATIVE LABS",
-      subtitle: "Rapid prototyping, hardware experiments, and tech experimentation.",
+      title: "",
+      subtitle: "",
       badge: "STEP 2",
-      image: "/figma/generated/creativelabs.png",
+      image: "/figma/generated/2.avif",
       details: [
         "Access to hardware development kits, microcontrollers & IoT tools.",
         "UAV dynamics & autonomous system prototyping.",
@@ -35,7 +36,7 @@ const WelcomeSection = () => {
       title: "CONNECT & COLLABORATE: NETWORKING HUB",
       subtitle: "Fostering peer-to-peer connections and collaboration.",
       badge: "STEP 3",
-      image: "/figma/generated/networkinghub.png",
+      image: "/figma/generated/4.avif",
       details: [
         "Join multi-disciplinary project teams combining developers, designers & creators.",
         "Industry mentorship & alumni networking sessions.",
@@ -47,7 +48,7 @@ const WelcomeSection = () => {
       title: "DEMO & PRESENT: SHOWCASE PLATFORMS",
       subtitle: "Symposia, pitch competitions, and innovation demos.",
       badge: "STEP 4",
-      image: "/figma/generated/showcase.png",
+      image: "/figma/generated/5.avif",
       details: [
         "Annual Multimedia Tech Symposium presentation opportunities.",
         "National hackathon stage pitching.",
@@ -102,7 +103,7 @@ const WelcomeSection = () => {
           <motion.h2
             initial={{ opacity: 0, y: -10 }}
             whileInView={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-5xl lg:text-7xl font-black text-amber-500 tracking-wide uppercase chalk-header"
+            className="text-4xl md:text-5xl lg:text-6xl font-black text-amber-500 tracking-wide uppercase chalk-header"
           >
             Welcome to the Matrix Club
           </motion.h2>
@@ -115,7 +116,7 @@ const WelcomeSection = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           
           {/* Main Diagram Area (Left) */}
-          <div className="lg:col-span-9 relative">
+          <div className="lg:col-span-15 relative ">
             
             {/* SVG Connecting Lines (Visible only on medium screens and up) */}
             <div className="hidden md:block absolute inset-0 w-full h-full pointer-events-none z-0">
@@ -209,7 +210,7 @@ const WelcomeSection = () => {
                 >
                   <div className="w-14 h-14 md:w-16 md:h-16 rounded-full overflow-hidden mb-2 border border-amber-400">
                     <img
-                      src="/figma/illustrations/avatar.png"
+                      src="favicon.jpeg"
                       alt="Matrix Vision"
                       className="w-full h-full object-cover"
                     />
@@ -242,7 +243,7 @@ const WelcomeSection = () => {
                   </div>
                   <div className="flex flex-col gap-1">
                     <span className="text-xs md:text-[11px] lg:text-xs font-bold text-gray-200 uppercase">
-                      Creative Labs
+                      Creative Competitions
                     </span>
                     <span className="text-xs md:text-[10px] lg:text-xs text-gray-400 leading-tight">
                       Rapid prototyping and tech experimentation.
@@ -277,151 +278,15 @@ const WelcomeSection = () => {
               </div>
 
             </div>
-          </div>
-
-          {/* Sidebar Area (Right) */}
-          <div className="lg:col-span-3 flex flex-col gap-6 md:gap-8 h-full">
-            
-            {/* Global Reach Map */}
-            <div className="card-container p-5 rounded-2xl flex flex-col gap-4">
-              <div className="flex items-center gap-2 border-b border-white/10 pb-3">
-                <Globe className="w-5 h-5 text-gray-300" />
-                <h3 className="text-xs lg:text-[11px] xl:text-xs font-black tracking-widest text-gray-200 uppercase">
-                  Global Reach Map
-                </h3>
-              </div>
-              <div className="relative h-32 md:h-40 lg:h-32 w-full bg-black/40 border border-white/10 rounded-lg overflow-hidden flex items-center justify-center">
-                <img
-                  src="/global_reach_map.png"
-                  alt="Global Map"
-                  className="w-full h-full object-cover opacity-75"
-                />
-                <div className="absolute top-6 left-1/4 w-2 h-2 bg-red-500 rounded-full animate-ping" />
-                <div className="absolute top-6 left-1/4 w-1.5 h-1.5 bg-red-500 rounded-full" />
-              </div>
-            </div>
-
-            {/* Pillars of Excellence */}
-            <div className="card-container p-5 rounded-2xl flex flex-col gap-4 flex-grow">
-              <div className="flex items-center gap-2 border-b border-white/10 pb-3">
-                <Shield className="w-5 h-5 text-gray-300" />
-                <h3 className="text-xs lg:text-[11px] xl:text-xs font-black tracking-widest text-gray-200 uppercase">
-                  Our Pillars of Excellence
-                </h3>
-              </div>
-              
-              <ul className="flex flex-col gap-3 justify-center h-full">
-                {[
-                  { name: "Innovation", desc: "Pushing limits of design & code." },
-                  { name: "Skill Development", desc: "Hands-on learning." },
-                  { name: "Community", desc: "Connecting creative tech minds." },
-                  { name: "Showcase", desc: "Sharing amazing projects." },
-                ].map((pillar, i) => (
-                  <li key={i} className="flex gap-3 items-start">
-                    <span className="text-amber-500 font-black text-sm leading-none mt-0.5">~</span>
-                    <div className="flex flex-col">
-                      <span className="text-[13px] lg:text-xs xl:text-[13px] font-bold text-gray-200 uppercase">
-                        {pillar.name}
-                      </span>
-                      <span className="text-[11px] lg:text-[10px] xl:text-[11px] text-gray-400">
-                        {pillar.desc}
-                      </span>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-          </div>
+          </div>          
 
         </div>
 
-        {/* Footer Area */}
-        <div className="w-full pt-6 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-6">
-          <span className="text-amber-500 text-lg md:text-2xl font-black tracking-wider uppercase chalk-header text-center md:text-left">
-            Shape the Future. Embrace the Matrix.
-          </span>
-          <div className="flex flex-col md:flex-row items-center gap-3">
-            <span className="text-xs font-black text-gray-400 uppercase tracking-widest">
-              Our Visionaries & Supporters
-            </span>
-            <div className="flex items-center gap-2 bg-black/40 py-2 px-4 rounded-full border border-white/10">
-              {["React", "Vite", "Tailwind", "Framer"].map((tech, idx) => (
-                <div
-                  key={idx}
-                  className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-[10px] font-bold text-gray-400 shadow-sm"
-                  title={tech}
-                >
-                  {tech[0]}
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
+       
 
       </div>
 
-      {/* Interactive Detail Modal */}
-      <AnimatePresence>
-        {selectedCard && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelectedCard(null)}
-            className="fixed inset-0 z-[100] bg-black/85 backdrop-blur-md flex items-center justify-center p-4"
-          >
-            <motion.div
-              initial={{ scale: 0.95, y: 20 }}
-              animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.95, y: 20 }}
-              onClick={(e) => e.stopPropagation()}
-              className="bg-[#0f1017] border border-white/20 p-6 md:p-8 rounded-3xl max-w-xl w-full flex flex-col gap-6 shadow-[0_20px_50px_rgba(0,0,0,0.8)] relative"
-            >
-              <button
-                onClick={() => setSelectedCard(null)}
-                className="absolute top-5 right-5 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer z-10"
-              >
-                <X className="w-5 h-5" />
-              </button>
-
-              <div className="w-full h-56 rounded-2xl overflow-hidden border border-white/10 relative">
-                <img
-                  src={selectedCard.image}
-                  alt={selectedCard.title}
-                  className="w-full h-full object-cover"
-                />
-                <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/70 backdrop-blur-md border border-amber-500/40 text-[10px] font-black text-amber-400 uppercase tracking-widest">
-                  {selectedCard.badge}
-                </span>
-              </div>
-
-              <div className="flex flex-col gap-3">
-                <h3 className="text-xl font-black text-white uppercase tracking-tight">
-                  {selectedCard.title}
-                </h3>
-                <p className="text-sm text-gray-300 font-medium leading-relaxed">
-                  {selectedCard.subtitle}
-                </p>
-
-                <div className="border-t border-white/10 pt-4 mt-2 flex flex-col gap-3">
-                  <span className="text-[11px] font-black text-amber-500 uppercase tracking-widest">
-                    KEY HIGHLIGHTS:
-                  </span>
-                  <ul className="flex flex-col gap-2">
-                    {selectedCard.details.map((detail, idx) => (
-                      <li key={idx} className="flex items-start gap-3 text-sm text-gray-300">
-                        <span className="text-amber-500 font-bold mt-0.5">✓</span>
-                        <span className="leading-snug">{detail}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+     
 
     </section>
   );

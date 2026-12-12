@@ -9,45 +9,45 @@ const GlimpsesSection = () => {
   const glimpsesData = [
     {
       id: 1,
-      image: "/figma/generated/glimpse_ds.png",
-      title: "Data Science Workshop",
-      date: "Oct 2023",
+      image: "/figma/generated/9.avif",
+      title: "Multimedia Mela",
+      date: "Feb 2026",
       category: "WORKSHOP",
       tilt: "-rotate-2",
       description: "Comprehensive hands-on workshop covering data analytics, predictive modeling, and neural network architectures.",
     },
     {
       id: 2,
-      image: "/figma/generated/glimpse_robotics.png",
-      title: "Robotics Hackathon",
-      date: "Jan 2024",
+      image: "/figma/generated/8.avif",
+      title: "",
+      date: "Feb 2026",
       category: "HACKATHON",
       tilt: "rotate-1",
       description: "24-hour autonomous robot building hackathon featuring kinematics challenges and micro-controller programming.",
     },
     {
       id: 3,
-      image: "/figma/generated/workshops.png",
-      title: "Community Networking Mixer",
-      date: "Mar 2024",
+      image: "/figma/generated/7.avif",
+      title: "",
+      date: "Feb 2026",
       category: "SOCIAL",
       tilt: "-rotate-1",
       description: "Matrix Club social networking mixer connecting designers, developers, and media creators across domains.",
     },
     {
       id: 4,
-      image: "/figma/generated/glimpse_arvr.png",
-      title: "AR/VR Project Showcase",
-      date: "June 2024",
+      image: "/figma/generated/6.avif",
+      title: "",
+      date: "Feb 2026",
       category: "SHOWCASE",
       tilt: "rotate-2",
       description: "Immersive spatial computing exhibition featuring VR headsets, gesture controls, and 3D holographic wireframes.",
     },
     {
       id: 5,
-      image: "/figma/generated/showcase.png",
-      title: "Annual Tech Symposium",
-      date: "August 2024",
+      image: "/figma/generated/3.avif",
+      title: "",
+      date: "Oct 2026",
       category: "SYMPOSIUM",
       tilt: "-rotate-2",
       description: "Keynote presentation and project awards ceremony spotlighting the best student innovations of the year.",
@@ -156,11 +156,7 @@ const GlimpsesSection = () => {
         </div>
 
         {/* Footer Tagline */}
-        <div className="text-center pt-4">
-          <span className="text-lg md:text-xl font-black tracking-widest text-emerald-500 uppercase select-none border-b-2 border-emerald-500/40 pb-2 chalk-caption">
-            Partner with us & Supporters
-          </span>
-        </div>
+        
 
       </div>
 

@@ -142,10 +142,12 @@ export default function JoinUs() {
         {/* HERO SECTION */}
         <div className="hidden md:block">
           <Hero />
+          <img className="block w-full h-auto m-0 p-0" src="BORDER.png" alt="border"/>
         </div>
 
         <div className="block md:hidden">
           <MobileHero />
+          <img className="block w-full h-auto m-0 p-0" src="BORDER.png" alt="border"/>
         </div>
 
         {/* VERTICAL SCROLLABLE SECTIONS */}

@@ -305,6 +305,10 @@ const ParallaxBackground = () => {
           transition={{ duration: 1.5, ease: "easeInOut" }}
         />
       </div>
+
+      {/* <span className="absolute bottom-0 left-0 w-full">
+        <img src="BORDER.png" alt="border" className="w-full h-auto" />
+      </span> */}
     </div>
   );
 };

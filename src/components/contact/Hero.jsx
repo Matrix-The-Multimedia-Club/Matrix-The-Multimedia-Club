@@ -141,7 +141,7 @@ const Hero = () => {
           <motion.img
             src="TOUCH.png"
             alt="matrix"
-            className="w-[20rem]"
+            className="w-[20rem] h-[7rem] z-1"
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{
