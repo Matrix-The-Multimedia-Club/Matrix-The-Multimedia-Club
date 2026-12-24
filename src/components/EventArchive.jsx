@@ -35,7 +35,39 @@ const defaultArchiveEvents = [
   },
 ];
 
-const EventArchive = ({ category = "archive" }) => {
+const emptyCopy = {
+  upcoming: {
+    title: "The next event is in the works",
+    text: "Nothing is scheduled yet. Until then, see what we've hosted so far.",
+  },
+  ongoing: {
+    title: "No contests are running right now",
+    text: "New contests will show up here. Until then, see our past events.",
+  },
+  archive: {
+    title: "No past events yet",
+    text: "Finished events will appear here.",
+  },
+};
+
+const getCategory = (event) => (event.category || "archive").toLowerCase();
+
+const EventGrid = ({ events }) => (
+  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {events.map((event, idx) => (
+      <EventCard
+        key={event.id || idx}
+        image={event.image}
+        title={event.title}
+        date={event.date}
+        attendees={event.attendees}
+        description={event.description}
+      />
+    ))}
+  </div>
+);
+
+const EventArchive = ({ category = "archive", onViewArchive }) => {
   const [events, setEvents] = useState(defaultArchiveEvents);
 
   useEffect(() => {
@@ -68,28 +100,45 @@ const EventArchive = ({ category = "archive" }) => {
     }
   }, []);
 
-  const categoryEvents = events.filter(
-    (e) => (e.category || "archive").toLowerCase() === category.toLowerCase()
-  );
+  const current = category.toLowerCase();
+  const categoryEvents = events.filter((e) => getCategory(e) === current);
+
+  if (categoryEvents.length > 0) {
+    return <EventGrid events={categoryEvents} />;
+  }
+
+  // Newest first, shown when the selected tab is empty
+  const pastEvents =
+    current === "archive"
+      ? []
+      : events
+          .filter((e) => getCategory(e) === "archive")
+          .sort((a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0))
+          .slice(0, 3);
+
+  const copy = emptyCopy[current] || emptyCopy.archive;
 
   return (
-    <div>
-      {categoryEvents.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {categoryEvents.map((event, idx) => (
-            <EventCard
-              key={event.id || idx}
-              image={event.image}
-              title={event.title}
-              date={event.date}
-              attendees={event.attendees}
-              description={event.description}
-            />
-          ))}
+    <div className="flex flex-col gap-10">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 p-6 sm:p-8 rounded-2xl border border-purple-500/20 bg-[#12131a]">
+        <div className="flex flex-col gap-1.5">
+          <h2 className="text-lg sm:text-xl font-bold text-white">{copy.title}</h2>
+          <p className="text-sm text-gray-400">{copy.text}</p>
         </div>
-      ) : (
-        <div className="py-16 text-center text-gray-500 font-mono text-sm border border-dashed border-neutral-800 rounded-2xl bg-neutral-900/40">
-          No {category} events listed at the moment. Admin can add events from the Admin Panel.
+        {pastEvents.length > 0 && onViewArchive && (
+          <button
+            onClick={onViewArchive}
+            className="shrink-0 self-start sm:self-auto px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-sm font-bold text-white cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-400"
+          >
+            View all past events
+          </button>
+        )}
+      </div>
+
+      {pastEvents.length > 0 && (
+        <div className="flex flex-col gap-5">
+          <h2 className="text-2xl font-black tracking-tight text-white">Recent events</h2>
+          <EventGrid events={pastEvents} />
         </div>
       )}
     </div>

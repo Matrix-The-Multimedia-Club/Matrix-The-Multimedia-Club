@@ -4,7 +4,7 @@ const EventCard = ({ image, title, date, attendees, description }) => {
   return (
     <div className="flex flex-col rounded-2xl bg-[#131416] border border-white/[0.06] overflow-hidden transition-all duration-300 hover:border-white/[0.12]">
       {/* Event Image */}
-      <div className="w-full aspect-[16/10] overflow-hidden">
+      <div className="w-full overflow-hidden">
         <img
           src={image}
           alt={title}

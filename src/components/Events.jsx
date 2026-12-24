@@ -6,7 +6,6 @@ import MobileHero from "./event/MobileHero";
 
 const TABS = [
   { id: "upcoming", label: "Upcoming Events" },
-  { id: "ongoing", label: "Ongoing Contests" },
   { id: "archive", label: "Event Archive" },
 ];
 
