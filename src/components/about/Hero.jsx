@@ -117,7 +117,7 @@ const Hero = () => {
           <motion.img
             src="ABOUT.png"
             alt="matrix"
-            className="w-[18rem]"
+            className="w-[18rem] z-10"
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{
@@ -129,7 +129,7 @@ const Hero = () => {
           <motion.img
             src="THE.png"
             alt="the"
-            className="w-[80px]"
+            className="w-[100px] z-10"
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{
@@ -141,7 +141,7 @@ const Hero = () => {
           <motion.img
             src="MATRIX.png"
             alt="matrix"
-            className="w-[20rem]"
+            className="w-[20rem] z-10"
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{
@@ -153,7 +153,7 @@ const Hero = () => {
           <motion.img
             src="CLUB.png"
             alt="matrix"
-            className="w-40"
+            className="w-40 z-10"
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{

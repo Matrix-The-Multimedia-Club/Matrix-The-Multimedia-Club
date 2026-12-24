@@ -110,30 +110,20 @@ const MobileHero = () => {
 
         {/* middle center layer  iska mobile responsive  ho gya hai*/}
         <div className="absolute inset-x-0 flex flex-col items-center h-[75vh] justify-center gap-2">
+          
           <motion.img
-            src="GET.png"
-            alt="matrix"
-            className=" max-w-[150px] min-w-[100px]"
-            initial={{ scale: 0, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 8, type: "spring", stiffness: 100 }}
-          />
-          <motion.img
-            src="IN.png"
+            src="EVENTS.avif"
             alt="the"
-            className="max-w-[60px] min-w-[40px]"
+            className="w-[200px]"
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 8, type: "spring", stiffness: 100 }}
+            transition={{
+              duration: 8,
+              type: "spring",
+              stiffness: 100,
+            }}
           />
-          <motion.img
-            src="TOUCH.png"
-            alt="matrix"
-            className="max-w-[250px] min-w-[140px]"
-            initial={{ scale: 0, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 8, type: "spring", stiffness: 100 }}
-          />
+          
         </div>
 
         {/* middle right layer mobile responsiveness ho gya hai iska*/}

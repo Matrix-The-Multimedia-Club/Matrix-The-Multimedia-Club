@@ -113,7 +113,7 @@ const MobileHero = () => {
           <motion.img
             src="join.png"
             alt="matrix"
-            className=" max-w-[150px] min-w-[100px]"
+            className=" max-w-[150px] min-w-[100px] z-10"
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 8, type: "spring", stiffness: 100 }}
@@ -121,7 +121,7 @@ const MobileHero = () => {
           <motion.img
             src="THE.png"
             alt="the"
-            className="max-w-[60px] min-w-[40px]"
+            className="max-w-[60px] min-w-[40px] z-10"
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 8, type: "spring", stiffness: 100 }}
@@ -129,7 +129,7 @@ const MobileHero = () => {
           <motion.img
             src="MATRIX.png"
             alt="matrix"
-            className="max-w-[250px] min-w-[140px]"
+            className="max-w-[250px] min-w-[140px] z-10"
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 8, type: "spring", stiffness: 100 }}
@@ -137,7 +137,7 @@ const MobileHero = () => {
           <motion.img
             src="CLUB.png"
             alt="matrix"
-            className=" max-w-[110px] min-w-[70px]"
+            className=" max-w-[110px] min-w-[70px] z-10" 
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 8, type: "spring", stiffness: 100 }}

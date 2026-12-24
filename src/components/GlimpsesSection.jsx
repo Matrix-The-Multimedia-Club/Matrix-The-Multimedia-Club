@@ -9,7 +9,7 @@ const glimpsesData = [
   {
     id: 1,
     image: "/figma/generated/9.avif",
-    title: "Multimedia Mela",
+    title: "",
     date: "Feb 2026",
     category: "WORKSHOP",
     tilt: "-rotate-2",

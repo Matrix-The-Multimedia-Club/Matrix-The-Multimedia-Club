@@ -52,6 +52,8 @@ const emptyCopy = {
 
 const getCategory = (event) => (event.category || "archive").toLowerCase();
 
+const newestFirst = (a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0);
+
 const EventGrid = ({ events }) => (
   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
     {events.map((event, idx) => (
@@ -67,7 +69,7 @@ const EventGrid = ({ events }) => (
   </div>
 );
 
-const EventArchive = ({ category = "archive", onViewArchive }) => {
+const EventArchive = ({ category = "archive" }) => {
   const [events, setEvents] = useState(defaultArchiveEvents);
 
   useEffect(() => {
@@ -104,17 +106,15 @@ const EventArchive = ({ category = "archive", onViewArchive }) => {
   const categoryEvents = events.filter((e) => getCategory(e) === current);
 
   if (categoryEvents.length > 0) {
+    if (current === "archive") categoryEvents.sort(newestFirst);
     return <EventGrid events={categoryEvents} />;
   }
 
-  // Newest first, shown when the selected tab is empty
+  // All past events, shown when the selected tab is empty
   const pastEvents =
     current === "archive"
       ? []
-      : events
-          .filter((e) => getCategory(e) === "archive")
-          .sort((a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0))
-          .slice(0, 3);
+      : events.filter((e) => getCategory(e) === "archive").sort(newestFirst);
 
   const copy = emptyCopy[current] || emptyCopy.archive;
 
@@ -125,19 +125,11 @@ const EventArchive = ({ category = "archive", onViewArchive }) => {
           <h2 className="text-lg sm:text-xl font-bold text-white">{copy.title}</h2>
           <p className="text-sm text-gray-400">{copy.text}</p>
         </div>
-        {pastEvents.length > 0 && onViewArchive && (
-          <button
-            onClick={onViewArchive}
-            className="shrink-0 self-start sm:self-auto px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-sm font-bold text-white cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-400"
-          >
-            View all past events
-          </button>
-        )}
       </div>
 
       {pastEvents.length > 0 && (
         <div className="flex flex-col gap-5">
-          <h2 className="text-2xl font-black tracking-tight text-white">Recent events</h2>
+          <h2 className="text-3xl md:text-5xl font-black tracking-tight leading-none text-white">Past events</h2>
           <EventGrid events={pastEvents} />
         </div>
       )}

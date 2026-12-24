@@ -5,8 +5,6 @@ import Hero from "./event/Hero";
 import MobileHero from "./event/MobileHero";
 
 const TABS = [
-  { id: "upcoming", label: "Upcoming Events" },
-  { id: "archive", label: "Event Archive" },
 ];
 
 const Events = () => {
@@ -40,16 +38,13 @@ const Events = () => {
             transition={{ duration: 0.6, ease: "easeOut" }}
             className="flex flex-col gap-4 pt-8"
           >
-            <span className="text-xs font-bold text-purple-500 uppercase tracking-widest">
-              Events & Contests
-            </span>
             <h1 className="text-4xl md:text-6xl font-black tracking-tight leading-none text-white">
-              Events
+              Upcoming Events
             </h1>
           </motion.div>
 
           {/* Tab Navigation */}
-          <div className="flex items-center gap-1 p-1.5 rounded-2xl bg-[#12131a] border border-white/5 w-fit">
+          <div className="">
             {TABS.map((tab) => (
               <button
                 key={tab.id}

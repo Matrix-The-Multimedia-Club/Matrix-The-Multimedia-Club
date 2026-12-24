@@ -65,7 +65,7 @@ export const MemberCard = ({
 
         {/* Central Avatar centered on both X and Y axes */}
         <div className="absolute top-[43%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 flex items-center justify-center">
-          <div className="w-[116px] h-[116px] sm:w-[124px] sm:h-[124px] rounded-full border-[3.5px] border-[#161a1d] bg-[#fdfbf7] shadow-inner overflow-hidden flex items-center justify-center">
+          <div className="w-[120px] h-[120px] sm:w-[124px] sm:h-[124px] rounded-full border-[3.5px] border-[#161a1d] bg-[#fdfbf7] shadow-inner overflow-hidden flex items-center justify-center">
             <AvatarRenderer
               avatarId={member.avatar || config.defaultAvatar}
               alt={member.name}
@@ -78,7 +78,7 @@ export const MemberCard = ({
         <div className="relative z-20 w-full text-center px-1.5 mb-0.5 flex flex-col items-center justify-center">
           {/* Member Name */}
           <h3
-            className={`font-comic font-bold text-[17px] sm:text-[18px] tracking-tight leading-tight drop-shadow-xs truncate max-w-full ${nameColorClass}`}
+            className={`font-comic font-bold text-[20px] sm:text-[20px] tracking-tight leading-tight drop-shadow-xs truncate max-w-full ${nameColorClass}`}
             title={member.name}
           >
             {displayName}
@@ -86,7 +86,7 @@ export const MemberCard = ({
 
           {/* Role Title */}
           <p
-            className={`font-badge font-extrabold text-[11px] sm:text-[12px] tracking-wider uppercase leading-none mt-0.5 ${textColorClass}`}
+            className={`font-badge font-extrabold text-[15px] sm:text-[15px] tracking-wider uppercase leading-none mt-0.5 ${textColorClass}`}
           >
             {roleTitle}
           </p>
