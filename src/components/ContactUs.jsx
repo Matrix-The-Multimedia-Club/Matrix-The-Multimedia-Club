@@ -586,6 +586,7 @@ const ContactUs = () => {
                     </div>
                     <div className="retro-font font-semibold text-[10px] leading-tight mt-1 text-gray-800">
                       @matrixmultimedia
+                      https://www.linkedin.com/company/matrixclub-vitbhopal
                       <br />
                       Direct Messaging
                     </div>
