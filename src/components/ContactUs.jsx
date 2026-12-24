@@ -585,8 +585,10 @@ const ContactUs = () => {
                       Social Media
                     </div>
                     <div className="retro-font font-semibold text-[10px] leading-tight mt-1 text-gray-800">
-                      @matrixmultimedia
-                      https://www.linkedin.com/company/matrixclub-vitbhopal
+                         <a href="https://www.instagram.com/matrixclub_vitb/" target="_blank" rel="noopener noreferrer" className="block hover:underline">Instagram</a>
+                         <a href="https://www.linkedin.com/company/matrixclub-vitbhopal" target="_blank" rel="noopener noreferrer" className="block hover:underline">LinkedIn</a>
+                         <br />
+                         Direct Messaging
                       <br />
                       Direct Messaging
                     </div>
