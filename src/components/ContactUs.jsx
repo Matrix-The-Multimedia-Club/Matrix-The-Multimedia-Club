@@ -11,6 +11,7 @@ import {
   MessageSquare,
   CheckCircle2,
 } from "lucide-react";
+import MatrixFooter from "./MatrixFooter";
 
 const FAQ_DATA = [
   {
@@ -753,9 +754,13 @@ const ContactUs = () => {
           </div>
 
           {/* BOTTOM CTA */}
-          
+
         </div>
       </section>
+      <div className="relative z-10">
+
+      <MatrixFooter/>
+      </div>
     </>
   );
 };

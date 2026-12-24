@@ -2,7 +2,7 @@ import { useState } from "react";
 import Hero from "./join/Hero";
 import MobileHero from "./join/MobileHero";
 import { ChevronRight, Sparkles, Star, ExternalLink } from "lucide-react";
-
+import MartrixFooter from "./MatrixFooter";
 import { DEPARTMENTS, MATRIX_PERKS_GENERAL } from "../data/departments";
 
 import {
@@ -38,7 +38,7 @@ const SECTIONS = [
     title: "EXPERIENCE CREATORS",
     subtitle:
       "Orchestrating flagship events, technical hackathons, and cinematic stories",
-    deptIds: ["event", "photography", "editing"],
+    deptIds: ["event", "content"],
   },
   {
     id: "the_backbone",
@@ -115,8 +115,6 @@ export default function JoinUs() {
       case "event":
         return <EventBadgeSvg {...badgeProps} />;
       case "content":
-      case "photography":
-      case "editing":
         return <ContentBadgeSvg {...badgeProps} />;
       case "finance":
         return <FinanceBadgeSvg {...badgeProps} />;
@@ -260,17 +258,7 @@ export default function JoinUs() {
           </div>
         </section>
 
-        {/* WHO CAN JOIN SECTION */}
-        <section className="max-w-5xl mx-auto my-12 px-4 sm:px-6 lg:px-8">
-          <div className="p-8 sm:p-12 rounded-3xl bg-[#121215]/90 backdrop-blur-md border border-neutral-800/90 shadow-2xl space-y-4 text-center">
-            <h2 className="text-2xl sm:text-3xl font-black text-white uppercase">
-              Who Can Join
-            </h2>
-            <p className="text-neutral-300 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
-              Matrix is open for all, students from every branch and every year. Whether you&apos;re just starting out or already skilled, there&apos;s a seat for you. No experience needed, just the willingness to learn.
-            </p>
-          </div>
-        </section>
+        
 
         {/* HOW TO JOIN SECTION */}
         <section className="max-w-5xl mx-auto my-12 px-4 sm:px-6 lg:px-8">
@@ -304,48 +292,7 @@ export default function JoinUs() {
           </div>
         </section>
 
-        {/* DIRECT GOOGLE FORM CTA BANNER */}
-        <section className="max-w-4xl mx-auto text-center my-16 px-4 sm:px-6 lg:px-8 pb-16">
-          <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-amber-500/20 via-neutral-900/90 to-neutral-900/90 border border-amber-500/30 shadow-2xl space-y-6 backdrop-blur-md">
-            <div className="space-y-2">
-              <h2 className="text-3xl sm:text-4xl font-black text-white uppercase">
-                Your Matrix story starts here
-              </h2>
-              <p className="text-amber-400 text-sm sm:text-base font-bold">
-                One form. One interview. One big step.
-              </p>
-            </div>
-            <p className="text-neutral-300 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
-              Bring your ideas, your effort and your curiosity, and we&apos;ll bring the team, the projects and the stage. Whatever you want to create next, create it with Matrix.
-            </p>
-            <div className="space-y-2 text-xs sm:text-sm text-neutral-300 max-w-xl mx-auto">
-              <p className="font-semibold text-amber-300">
-                Last date to apply: [date]
-              </p>
-              <p>
-                The form asks for your name, college email, branch and year, area of interest, and why you want to join Matrix.
-              </p>
-              <p>
-                Questions? Reach us at [email] or [Instagram handle].
-              </p>
-            </div>
-            <p className="text-white text-sm sm:text-base font-bold max-w-xl mx-auto">
-              Apply now, and let&apos;s create something worth talking about. Welcome to Matrix.
-            </p>
-            {registrationOpen && (
-              <div className="flex justify-center pt-2">
-                <button
-                  onClick={handleApplyRedirect}
-                  className="px-8 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-extrabold text-sm sm:text-base shadow-lg transition-transform active:scale-95 flex items-center space-x-2"
-                >
-                  <Sparkles className="w-5 h-5" />
-                  <span>Fill Google Application Form</span>
-                  <ExternalLink className="w-4 h-4 ml-1" />
-                </button>
-              </div>
-            )}
-          </div>
-        </section>
+
       </div>
 
       {/* DEPARTMENT DRAWER MODAL */}
@@ -359,6 +306,10 @@ export default function JoinUs() {
           handleApplyRedirect();
         }}
       />
+      <div className="relative z-10">
+
+      <MartrixFooter />
+      </div>
     </div>
   );
 }

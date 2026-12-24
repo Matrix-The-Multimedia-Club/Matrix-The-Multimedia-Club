@@ -12,6 +12,7 @@ import AdminPortalModal from "./components/admin/AdminPortalModal";
 import AdminPage from "./components/admin/AdminPage";
 // import { useAuth } from "./context/AuthContext"
 import { motion, AnimatePresence } from "motion/react";
+import MatrixFooter from "./components/MatrixFooter";
 
 const App = () => {
   const isAboutPath = window.location.pathname === "/about";
@@ -115,6 +116,7 @@ const App = () => {
               {/* Homepage Sections */}
               <WelcomeSection />
               <GlimpsesSection />
+              <MatrixFooter />
             </div>
           </div>
         );

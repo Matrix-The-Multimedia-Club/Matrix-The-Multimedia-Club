@@ -1,6 +1,7 @@
 import Hero from "./about/Hero";
 import MobileHero from "./about/MobileHero";
 import MeetOurTeam from "./about/MeetOurTeam";
+import MatrixFooter from "./MatrixFooter";
 
 const AboutUs = () => {
   return (
@@ -17,6 +18,10 @@ const AboutUs = () => {
 
       {/* Meet Our Team Section */}
       <MeetOurTeam />
+      <div className="relative z-10">
+      
+            <MatrixFooter/>
+            </div>
     </div>
   );
 };

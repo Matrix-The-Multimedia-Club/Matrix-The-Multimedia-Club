@@ -1,58 +1,80 @@
 import { useState, useRef } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, useMotionValue, useAnimationFrame, wrap } from "motion/react";
 import { Camera, Film, X, Calendar } from "lucide-react";
+
+// Auto-scroll speed in pixels per second. Higher = faster.
+const SPEED = 60;
+
+const glimpsesData = [
+  {
+    id: 1,
+    image: "/figma/generated/9.avif",
+    title: "Multimedia Mela",
+    date: "Feb 2026",
+    category: "WORKSHOP",
+    tilt: "-rotate-2",
+    description: "Comprehensive hands-on workshop covering data analytics, predictive modeling, and neural network architectures.",
+  },
+  {
+    id: 2,
+    image: "/figma/generated/8.avif",
+    title: "",
+    date: "Feb 2026",
+    category: "HACKATHON",
+    tilt: "rotate-1",
+    description: "24-hour autonomous robot building hackathon featuring kinematics challenges and micro-controller programming.",
+  },
+  {
+    id: 3,
+    image: "/figma/generated/7.avif",
+    title: "",
+    date: "Feb 2026",
+    category: "SOCIAL",
+    tilt: "-rotate-1",
+    description: "Matrix Club social networking mixer connecting designers, developers, and media creators across domains.",
+  },
+  {
+    id: 4,
+    image: "/figma/generated/6.avif",
+    title: "",
+    date: "Feb 2026",
+    category: "SHOWCASE",
+    tilt: "rotate-2",
+    description: "Immersive spatial computing exhibition featuring VR headsets, gesture controls, and 3D holographic wireframes.",
+  },
+  {
+    id: 5,
+    image: "/figma/generated/3.avif",
+    title: "",
+    date: "Oct 2026",
+    category: "SYMPOSIUM",
+    tilt: "-rotate-2",
+    description: "Keynote presentation and project awards ceremony spotlighting the best student innovations of the year.",
+  },
+];
 
 const GlimpsesSection = () => {
   const [selectedItem, setSelectedItem] = useState(null);
-  const constraintsRef = useRef(null);
 
-  const glimpsesData = [
-    {
-      id: 1,
-      image: "/figma/generated/9.avif",
-      title: "Multimedia Mela",
-      date: "Feb 2026",
-      category: "WORKSHOP",
-      tilt: "-rotate-2",
-      description: "Comprehensive hands-on workshop covering data analytics, predictive modeling, and neural network architectures.",
-    },
-    {
-      id: 2,
-      image: "/figma/generated/8.avif",
-      title: "",
-      date: "Feb 2026",
-      category: "HACKATHON",
-      tilt: "rotate-1",
-      description: "24-hour autonomous robot building hackathon featuring kinematics challenges and micro-controller programming.",
-    },
-    {
-      id: 3,
-      image: "/figma/generated/7.avif",
-      title: "",
-      date: "Feb 2026",
-      category: "SOCIAL",
-      tilt: "-rotate-1",
-      description: "Matrix Club social networking mixer connecting designers, developers, and media creators across domains.",
-    },
-    {
-      id: 4,
-      image: "/figma/generated/6.avif",
-      title: "",
-      date: "Feb 2026",
-      category: "SHOWCASE",
-      tilt: "rotate-2",
-      description: "Immersive spatial computing exhibition featuring VR headsets, gesture controls, and 3D holographic wireframes.",
-    },
-    {
-      id: 5,
-      image: "/figma/generated/3.avif",
-      title: "",
-      date: "Oct 2026",
-      category: "SYMPOSIUM",
-      tilt: "-rotate-2",
-      description: "Keynote presentation and project awards ceremony spotlighting the best student innovations of the year.",
-    },
-  ];
+  const x = useMotionValue(0);
+  const setRef = useRef(null); // first set of cards, used to measure loop width
+  const velocity = useRef(-SPEED);
+  const isDragging = useRef(false);
+  const wasDragged = useRef(false); // stops a drag from also counting as a click
+
+  // Move the strip, wrapping around so it never reaches an end
+  const moveBy = (distance) => {
+    const width = setRef.current?.offsetWidth;
+    if (width) x.set(wrap(-width, 0, x.get() + distance));
+  };
+
+  useAnimationFrame((_, delta) => {
+    if (isDragging.current) return;
+    const seconds = Math.min(delta, 50) / 1000;
+    // After a drag or flick, ease back to the normal right-to-left speed
+    velocity.current += (-SPEED - velocity.current) * Math.min(1, seconds * 3);
+    moveBy(velocity.current * seconds);
+  });
 
   return (
     <section
@@ -77,7 +99,7 @@ const GlimpsesSection = () => {
           background-color: #fdfdfb;
           border: 1px solid #e5e7eb;
           box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-          transition: transform 0.3s ease, box-shadow 0.3s ease;
+          transition: box-shadow 0.3s ease;
         }
         .polaroid-card:hover {
           box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
@@ -87,7 +109,7 @@ const GlimpsesSection = () => {
 
       {/* Main Container */}
       <div className="w-full max-w-7xl mx-auto flex flex-col gap-10 relative z-10 items-center">
-        
+
         {/* Header Board */}
         <motion.div
           initial={{ opacity: 0, y: -10 }}
@@ -103,48 +125,68 @@ const GlimpsesSection = () => {
 
         {/* Filmstrip Track */}
         <div className="w-full relative py-8 select-none my-4">
-          
+
           {/* Top Film Sprockets */}
           <div className="absolute top-0 left-0 w-full h-8 bg-black border-t border-b border-white/20 flex items-center z-10 shadow-lg">
             <div className="w-full h-3 filmstrip-sprockets opacity-90 mx-2" />
           </div>
 
-          {/* Draggable Glimpses Slider Area */}
-          <div ref={constraintsRef} className="w-full overflow-hidden py-10 px-4 cursor-grab active:cursor-grabbing bg-[#111]">
+          {/* Auto-scrolling Glimpses Area */}
+          <div className="w-full overflow-hidden py-10 bg-[#111] cursor-grab active:cursor-grabbing">
             <motion.div
-              drag="x"
-              dragConstraints={constraintsRef}
-              className="flex gap-8 md:gap-12 w-max px-8 justify-center"
+              className="flex w-max"
+              style={{ x, touchAction: "pan-y" }}
+              onPointerDownCapture={() => (wasDragged.current = false)}
+              onPanStart={() => {
+                isDragging.current = true;
+                wasDragged.current = true;
+              }}
+              onPan={(_, info) => moveBy(info.delta.x)}
+              onPanEnd={(_, info) => {
+                isDragging.current = false;
+                velocity.current = info.velocity.x;
+              }}
             >
-              {glimpsesData.map((item) => (
-                <motion.div
-                  key={item.id}
-                  onClick={() => setSelectedItem(item)}
-                  whileHover={{ scale: 1.05, y: -10 }}
-                  className={`polaroid-card p-4 pb-6 rounded-sm ${item.tilt} w-[260px] md:w-[300px] shrink-0 flex flex-col gap-3 relative cursor-pointer group`}
+              {/* Two identical sets make the loop seamless */}
+              {[0, 1].map((copy) => (
+                <div
+                  key={copy}
+                  ref={copy === 0 ? setRef : null}
+                  aria-hidden={copy === 1}
+                  className="flex shrink-0 gap-8 md:gap-12 pr-8 md:pr-12"
                 >
-                  {/* Tape Decorator */}
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-20 h-6 bg-white/40 backdrop-blur-[2px] rotate-2 shadow-sm border border-white/20 opacity-80 z-20" />
-                  
-                  {/* Polaroid Image Area */}
-                  <div className="w-full h-[180px] md:h-[200px] bg-zinc-800 overflow-hidden relative border border-zinc-300">
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      className="w-full h-full object-cover filter brightness-95 group-hover:brightness-110 transition-all duration-300"
-                    />
-                  </div>
+                  {glimpsesData.map((item) => (
+                    <motion.div
+                      key={item.id}
+                      onClick={() => !wasDragged.current && setSelectedItem(item)}
+                      whileHover={{ scale: 1.05, y: -10 }}
+                      className={`polaroid-card p-4 pb-6 rounded-sm ${item.tilt} w-[260px] md:w-[300px] shrink-0 flex flex-col gap-3 relative cursor-pointer group`}
+                    >
+                      {/* Tape Decorator */}
+                      <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-20 h-6 bg-white/40 backdrop-blur-[2px] rotate-2 shadow-sm border border-white/20 opacity-80 z-20" />
 
-                  {/* Polaroid Handwritten Caption */}
-                  <div className="flex flex-col text-center mt-2 select-none">
-                    <span className="text-sm md:text-base font-black tracking-wider text-zinc-900 chalk-caption leading-tight">
-                      {item.title}
-                    </span>
-                    <span className="text-xs md:text-sm font-black text-amber-700 chalk-caption mt-1">
-                      {item.date}
-                    </span>
-                  </div>
-                </motion.div>
+                      {/* Polaroid Image Area */}
+                      <div className="w-full h-[180px] md:h-[200px] bg-zinc-800 overflow-hidden relative border border-zinc-300">
+                        <img
+                          src={item.image}
+                          alt={item.title}
+                          draggable={false}
+                          className="w-full h-full object-cover filter brightness-95 group-hover:brightness-110 transition-all duration-300"
+                        />
+                      </div>
+
+                      {/* Polaroid Handwritten Caption */}
+                      <div className="flex flex-col text-center mt-2 select-none">
+                        <span className="text-sm md:text-base font-black tracking-wider text-zinc-900 chalk-caption leading-tight">
+                          {item.title}
+                        </span>
+                        <span className="text-xs md:text-sm font-black text-amber-700 chalk-caption mt-1">
+                          {item.date}
+                        </span>
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
               ))}
             </motion.div>
           </div>
@@ -154,10 +196,6 @@ const GlimpsesSection = () => {
             <div className="w-full h-3 filmstrip-sprockets opacity-90 mx-2" />
           </div>
         </div>
-
-        {/* Footer Tagline */}
-        
-
       </div>
 
       {/* Lightbox Modal Preview */}
@@ -212,7 +250,6 @@ const GlimpsesSection = () => {
           </motion.div>
         )}
       </AnimatePresence>
-
     </section>
   );
 };

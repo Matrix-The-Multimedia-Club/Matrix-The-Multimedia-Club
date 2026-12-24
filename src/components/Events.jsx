@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import EventArchive from "./EventArchive";
+import Hero from "./event/Hero";
+import MobileHero from "./event/MobileHero";
 
 const TABS = [
   { id: "upcoming", label: "Upcoming Events" },
@@ -12,6 +14,15 @@ const Events = () => {
   const [activeTab, setActiveTab] = useState("upcoming");
 
   return (
+    <>
+    <div className="hidden md:block z-10 relative">
+        <Hero />
+        <img className="block w-full h-auto m-0 p-0" src="BORDER.png" alt="border"/>
+      </div>
+      <div className="block md:hidden relative z-10">
+        <MobileHero />
+        <img className="block w-full h-auto m-0 p-0" src="BORDER.png" alt="border"/>
+      </div>
     <div className="relative w-full text-white flex flex-col min-h-screen pb-24">
       {/* Fixed background overlay */}
       <div
@@ -78,6 +89,7 @@ const Events = () => {
         </div>
       </section>
     </div>
+  </>
   );
 };
 
